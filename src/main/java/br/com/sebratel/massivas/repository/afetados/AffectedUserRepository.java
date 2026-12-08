@@ -11,7 +11,7 @@ public interface AffectedUserRepository {
     List<AffectedUsersEntity> saveAll(List<AffectedUsersEntity> affectedUsersEntity);
     Optional<AffectedUsersEntity> findByPppoe(String pppoe);
     List<AffectedUsersEntity> findByProtocol(Long protocol);
-    Integer deleteByProtocol(Long protocol);
+    Integer softDeleteByProtocol(Long protocol, LocalDateTime deletedAt, String deletedBy);
     List<AffectedUsersEntity> findAll();
     Integer updateUsersByProtocol(Long protocol, LocalDateTime finishDate);
     Optional<AffectedUsersEntity> findFirstByContractId(Long contractId);

@@ -24,6 +24,7 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.any;
 import static org.mockito.Mockito.anyList;
 import static org.mockito.Mockito.verify;
@@ -271,16 +272,16 @@ class AffectedUserServiceTest {
     }
 
     @Test
-    void removeUsersByProtocolShouldCallRepository() {
+    void removeUsersByProtocol_ShouldSoftDelete_NeverHardDelete() {
         // Arrange
         Long protocol = 123L;
-        when(repository.deleteByProtocol(protocol)).thenReturn(5);
+        when(repository.softDeleteByProtocol(eq(protocol), any(LocalDateTime.class), any())).thenReturn(5);
 
         // Act
         service.removeUsersByProtocol(protocol);
 
         // Assert
-        verify(repository).deleteByProtocol(protocol);
+        verify(repository).softDeleteByProtocol(eq(protocol), any(LocalDateTime.class), any());
     }
 
     @Test
