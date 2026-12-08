@@ -35,8 +35,8 @@ public class AffectedUserRepositoryImpl implements AffectedUserRepository {
     }
 
     @Override
-    public Integer deleteByProtocol(Long protocol) {
-        return jpaRepository.deleteByProtocol(protocol);
+    public Integer softDeleteByProtocol(Long protocol, LocalDateTime deletedAt, String deletedBy) {
+        return jpaRepository.softDeleteByProtocol(protocol, deletedAt, deletedBy);
     }
 
     @Override

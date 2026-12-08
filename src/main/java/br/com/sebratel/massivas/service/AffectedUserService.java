@@ -10,6 +10,7 @@ import br.com.sebratel.massivas.exceptions.ResourceNotFoundException;
 import br.com.sebratel.massivas.model.entity.AffectedUsersEntity;
 import br.com.sebratel.massivas.repository.afetados.AffectedUserRepository;
 import br.com.sebratel.massivas.service.massivas.FinalizarMassivaNoEllevenApiService;
+import br.com.sebratel.massivas.utils.CallerIdentity;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -128,8 +129,12 @@ public class AffectedUserService {
 
     public void removeUsersByProtocol(Long protocol) {
         log.info("Removendo usuários do protocolo: {}", protocol);
-        Integer numeroDeLinhasAfetadas = affectedUserRepository.deleteByProtocol(protocol);
-        log.info("{} linhas foram afetadas na deleção dos usuarios de protocolo {}", numeroDeLinhasAfetadas, protocol);
+        // Soft delete: a linha permanece em assignment_clients com deleted_at/deleted_by preenchidos.
+        // Quem removeu vem do e-mail que o gateway repassa (X-User-Email); vazio se a chamada nao trouxe identidade.
+        String email = CallerIdentity.retrieveUserData().email();
+        String deletedBy = email == null || email.isBlank() ? null : email;
+        Integer numeroDeLinhasAfetadas = affectedUserRepository.softDeleteByProtocol(protocol, LocalDateTime.now(), deletedBy);
+        log.info("{} linhas foram marcadas como removidas (soft delete) nos usuarios de protocolo {}", numeroDeLinhasAfetadas, protocol);
     }
 
     @Transactional(transactionManager = "afetadosTransactionManager")
