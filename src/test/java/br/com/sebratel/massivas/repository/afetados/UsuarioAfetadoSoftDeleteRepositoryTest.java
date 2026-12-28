@@ -65,7 +65,7 @@ class UsuarioAfetadoSoftDeleteRepositoryTest {
     }
 
     @Test
-    void softDelete_marcaSoOProtocoloEMantemALinhaNoBanco() {
+    void softDeleteMarcaSoOProtocoloEMantemALinhaNoBanco() {
         Integer rows = repository.softDeleteByProtocol(100L, LocalDateTime.now(), "israel");
         em.clear();
 

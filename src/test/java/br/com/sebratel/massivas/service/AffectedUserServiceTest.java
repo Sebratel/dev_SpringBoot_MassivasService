@@ -272,7 +272,7 @@ class AffectedUserServiceTest {
     }
 
     @Test
-    void removeUsersByProtocol_ShouldSoftDelete_NeverHardDelete() {
+    void removeUsersByProtocolShouldSoftDeleteNeverHardDelete() {
         // Arrange
         Long protocol = 123L;
         when(repository.softDeleteByProtocol(eq(protocol), any(LocalDateTime.class), any())).thenReturn(5);
