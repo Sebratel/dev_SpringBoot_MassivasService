@@ -138,8 +138,9 @@ class VaultConfigTest {
         }
         var daStack = new TreeSet<String>();
         for (String linha : compose.get("services").get("massivas-service").get("environment")) {
-            String nome = linha.substring(0, linha.indexOf('='));
-            if (linha.contains("${" + nome) && !nome.startsWith("VAULT_")) {
+            // "NOME" so repassa a variavel se existir na stack; "NOME=${NOME:-padrao}" tem valor padrao
+            String nome = linha.split("=", 2)[0];
+            if ((linha.equals(nome) || linha.contains("${" + nome)) && !nome.startsWith("VAULT_")) {
                 daStack.add(nome);
             }
         }

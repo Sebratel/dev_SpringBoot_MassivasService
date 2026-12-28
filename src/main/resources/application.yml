@@ -43,22 +43,24 @@ management:
       percentiles-histogram:
         http.server.requests: true
 
-elleven:
-  client-id: ${ELLEVEN_CLIENT_ID:}
-  client-secret: ${ELLEVEN_CLIENT_SECRET:}
-  syndata: ${ELLEVEN_CLIENT_SYNDATA:}
-  grant-type: ${ELLEVEN_CLIENT_GRANT_TYPE:}
-  scope: ${ELLEVEN_CLIENT_SCOPE:}
-
-# AutoISP (alteracoes de rede): mesmo login do painel do Splitters. Sem estas variaveis o bloco "autoisp"
-# some das respostas de massiva por telefone/documento.
-autoisp:
-  auth-url: ${AUTOISP_AUTH_ENDPOINT:}
-  events-url: ${AUTOISP_EVENTS_URL:}
-  user: ${AUTOISP_USERNAME:}
-  password: ${AUTOISP_PASSWORD:}
-
 # O API Gateway manda traceparent e X-Request-Id; o CorrelationFilter os poe no log: [traceId,requestId].
 logging:
   pattern:
     level: "%5p [%X{traceId:-},%X{requestId:-}]"
+
+# Debaixo de "integracao" de proposito: assim nenhum nome destes coincide com variavel de ambiente. Uma variavel
+# ELLEVEN_CLIENT_ID vazia sobrepunha "elleven.client-id" e o valor do Vault nunca chegava ao servico.
+integracao:
+  elleven:
+    client-id: ${ELLEVEN_CLIENT_ID:}
+    client-secret: ${ELLEVEN_CLIENT_SECRET:}
+    syndata: ${ELLEVEN_CLIENT_SYNDATA:}
+    grant-type: ${ELLEVEN_CLIENT_GRANT_TYPE:}
+    scope: ${ELLEVEN_CLIENT_SCOPE:}
+  # AutoISP (alteracoes de rede): mesmo login do painel do Splitters. Sem estas variaveis o bloco "autoisp"
+  # some das respostas de massiva por telefone/documento.
+  autoisp:
+    auth-url: ${AUTOISP_AUTH_ENDPOINT:}
+    events-url: ${AUTOISP_EVENTS_URL:}
+    user: ${AUTOISP_USERNAME:}
+    password: ${AUTOISP_PASSWORD:}

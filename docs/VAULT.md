@@ -12,3 +12,12 @@ Em stage, o serviço lê as suas variáveis do Vault ao iniciar. Na stack ficam 
 Passo a passo (política, valores, IDs e rollback): `docs/VAULT.md` do
 [splitters-service](https://github.com/Sebratel/dev_SpringBoot_SplittersService/blob/staging/docs/VAULT.md), trocando o
 caminho e o nome do AppRole.
+
+## Nomes que sobrepõem o Vault
+
+O Spring lê a variável `ELLEVEN_CLIENT_ID` como se fosse a configuração `elleven.client-id`, e variável de ambiente
+vence os arquivos, inclusive o que busca no Vault. Uma variável vazia criada pelo compose apagava o segredo.
+
+- No compose, segredo vai sem `=` (`- ELLEVEN_CLIENT_ID`): só existe no container se estiver na stack.
+- Nas configurações, o nome fica debaixo de `integracao.` (ex.: `integracao.elleven.client-id`), que não coincide com
+  nenhuma variável. O `VariaveisVaziasTest` falha se uma configuração nova voltar a coincidir.
