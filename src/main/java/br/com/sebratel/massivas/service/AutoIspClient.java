@@ -76,11 +76,11 @@ public class AutoIspClient {
     private Instant cacheEncerradosAte = Instant.EPOCH;
 
     @Autowired
-    public AutoIspClient(@Value("${autoisp.auth-url:}") String urlLogin,
-                         @Value("${autoisp.events-url:}") String urlEventos,
-                         @Value("${autoisp.user:}") String usuario,
-                         @Value("${autoisp.password:}") String senha,
-                         @Value("${autoisp.cache-segundos:30}") long cacheSegundos,
+    public AutoIspClient(@Value("${integracao.autoisp.auth-url:}") String urlLogin,
+                         @Value("${integracao.autoisp.events-url:}") String urlEventos,
+                         @Value("${integracao.autoisp.user:}") String usuario,
+                         @Value("${integracao.autoisp.password:}") String senha,
+                         @Value("${integracao.autoisp.cache-segundos:30}") long cacheSegundos,
                          RestClient.Builder builder) {
         this(urlLogin, urlEventos, usuario, senha, cacheSegundos, builder.requestFactory(comTimeouts()).build());
     }

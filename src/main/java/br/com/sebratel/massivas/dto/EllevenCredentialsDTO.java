@@ -8,19 +8,19 @@ import org.springframework.util.MultiValueMap;
 @Component
 public class EllevenCredentialsDTO {
 
-    @Value("${elleven.client-id}")
+    @Value("${integracao.elleven.client-id}")
     private String clientId;
 
-    @Value("${elleven.client-secret}")
+    @Value("${integracao.elleven.client-secret}")
     private String clientSecret;
 
-    @Value("${elleven.syndata}")
+    @Value("${integracao.elleven.syndata}")
     private String syndata;
 
-    @Value("${elleven.grant-type}")
+    @Value("${integracao.elleven.grant-type}")
     private String grantType;
 
-    @Value("${elleven.scope}")
+    @Value("${integracao.elleven.scope}")
     private String scope;
 
     public MultiValueMap<String, String> toFormData() {

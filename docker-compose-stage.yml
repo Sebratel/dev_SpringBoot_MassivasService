@@ -25,21 +25,23 @@ services:
       - VAULT_ADDR=${VAULT_ADDR:-http://vault.interno:8200}
       - VAULT_ROLE_ID=${VAULT_ROLE_ID:-}
       - VAULT_SECRET_ID=${VAULT_SECRET_ID:-}
-      - ERP_DB_URL=${ERP_DB_URL:-}
-      - ERP_DB_USER=${ERP_DB_USER:-}
-      - ERP_DB_PASS=${ERP_DB_PASS:-}
-      - AFETADOS_DB_URL=${AFETADOS_DB_URL:-}
-      - AFETADOS_DB_USER=${AFETADOS_DB_USER:-}
-      - AFETADOS_DB_PASS=${AFETADOS_DB_PASS:-}
-      - AUTOISP_AUTH_ENDPOINT=${AUTOISP_AUTH_ENDPOINT:-}
-      - AUTOISP_EVENTS_URL=${AUTOISP_EVENTS_URL:-}
-      - AUTOISP_USERNAME=${AUTOISP_USERNAME:-}
-      - AUTOISP_PASSWORD=${AUTOISP_PASSWORD:-}
-      - ELLEVEN_CLIENT_ID=${ELLEVEN_CLIENT_ID:-}
-      - ELLEVEN_CLIENT_SECRET=${ELLEVEN_CLIENT_SECRET:-}
-      - ELLEVEN_CLIENT_SYNDATA=${ELLEVEN_CLIENT_SYNDATA:-}
-      - ELLEVEN_CLIENT_GRANT_TYPE=${ELLEVEN_CLIENT_GRANT_TYPE:-}
-      - ELLEVEN_CLIENT_SCOPE=${ELLEVEN_CLIENT_SCOPE:-}
+      # Sem "=": a variavel so existe no container se estiver na stack. Variavel vazia com nome parecido com o de uma
+      # configuracao (ex.: ELLEVEN_CLIENT_ID e elleven.client-id) sobrepoe o application*.yml no Spring.
+      - ERP_DB_URL
+      - ERP_DB_USER
+      - ERP_DB_PASS
+      - AFETADOS_DB_URL
+      - AFETADOS_DB_USER
+      - AFETADOS_DB_PASS
+      - AUTOISP_AUTH_ENDPOINT
+      - AUTOISP_EVENTS_URL
+      - AUTOISP_USERNAME
+      - AUTOISP_PASSWORD
+      - ELLEVEN_CLIENT_ID
+      - ELLEVEN_CLIENT_SECRET
+      - ELLEVEN_CLIENT_SYNDATA
+      - ELLEVEN_CLIENT_GRANT_TYPE
+      - ELLEVEN_CLIENT_SCOPE
     healthcheck:
       test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8101'"]
       interval: 30s
